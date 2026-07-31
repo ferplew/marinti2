@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, HashRouter, Routes, Route } from "react-router-dom";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
 import { MARINCORE_URL } from "@/content/site";
@@ -11,14 +11,18 @@ const MarinCoreRedirect = () => {
   return null;
 };
 
+// Builds de preview (fora do domínio real) usam HashRouter para a rota "/"
+// funcionar em qualquer caminho de hospedagem.
+const Router = import.meta.env.VITE_HASH_ROUTER === "1" ? HashRouter : BrowserRouter;
+
 const App = () => (
-  <BrowserRouter>
+  <Router>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/marin-hub" element={<MarinCoreRedirect />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
-  </BrowserRouter>
+  </Router>
 );
 
 export default App;
