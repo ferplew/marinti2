@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-tinta text-gelo font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-sinal text-sinal-escuro;
+  }
+
+  /* Foco de teclado visível em todo elemento interativo */
+  :focus-visible {
+    outline: 2px solid #2fbf71;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-paper :focus-visible {
+    outline-color: #0f1722;
+  }
+}
+
+@layer components {
+  /* Rótulo de seção no vocabulário do painel de operação */
+  .op-label {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-neblina;
+  }
+
+  .op-label-paper {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-grafite/70;
+  }
+
+  /* Chip de status (verde = ok, âmbar = pendente) */
+  .status-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider;
+  }
+}
