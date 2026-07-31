@@ -15,8 +15,8 @@ export const Diagnosis = () => (
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-neblina">
               OS://DIAGNÓSTICO-DA-OPERAÇÃO
             </span>
-            <span className="status-chip border-pendente/50 text-pendente">
-              <span className="h-1.5 w-1.5 rounded-full bg-pendente animate-pulse-dot" aria-hidden="true" />
+            <span className="status-chip border-sinal/50 text-sinal">
+              <span className="h-1.5 w-1.5 rounded-full bg-sinal animate-pulse-dot" aria-hidden="true" />
               aguardando seu pedido
             </span>
           </div>

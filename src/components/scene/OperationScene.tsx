@@ -22,16 +22,18 @@ type ChannelNode = {
   start: [number, number, number];
 };
 
+// Monocromático de propósito: o branding é preto e branco; o amarelo fica
+// reservado ao hub — o ponto para onde tudo converge.
 const NODES: ChannelNode[] = [
-  { label: "Mercado Livre", color: "#FFE600", start: [-3.2, 3.1, -1.5] },
-  { label: "Shopee", color: "#EE4D2D", start: [3.8, 3.3, -0.8] },
-  { label: "Amazon", color: "#FF9900", start: [-3.6, -2.6, 0.6] },
-  { label: "Magalu", color: "#0086FF", start: [4.2, -2.0, -1.2] },
-  { label: "Shopify", color: "#96BF48", start: [-1.8, 3.8, 0.9] },
-  { label: "VTEX", color: "#F71963", start: [2.4, -3.4, 0.4] },
-  { label: "Nuvemshop", color: "#9AA5FF", start: [-4.0, 0.6, -0.4] },
-  { label: "Bling", color: "#43B02A", start: [4.4, 1.2, 0.8] },
-  { label: "Omie", color: "#00CFA6", start: [0.2, 4.0, -1.8] },
+  { label: "Mercado Livre", color: "#F2F2F2", start: [-3.2, 3.1, -1.5] },
+  { label: "Shopee", color: "#C9C9CE", start: [3.8, 3.3, -0.8] },
+  { label: "Amazon", color: "#F2F2F2", start: [-3.6, -2.6, 0.6] },
+  { label: "Magalu", color: "#C9C9CE", start: [4.2, -2.0, -1.2] },
+  { label: "Shopify", color: "#F2F2F2", start: [-1.8, 3.8, 0.9] },
+  { label: "VTEX", color: "#C9C9CE", start: [2.4, -3.4, 0.4] },
+  { label: "Nuvemshop", color: "#F2F2F2", start: [-4.0, 0.6, -0.4] },
+  { label: "Bling", color: "#C9C9CE", start: [4.4, 1.2, 0.8] },
+  { label: "Omie", color: "#F2F2F2", start: [0.2, 4.0, -1.8] },
 ];
 
 const RING_X = 2.9;
@@ -129,14 +131,14 @@ const SceneContent = ({ nodeRefs, edgeRefs, pulseRefs, worldRef }: SceneClockRef
       {/* Hub central — o ponto onde a operação vira uma só */}
       <mesh>
         <icosahedronGeometry args={[0.42, 1]} />
-        <meshBasicMaterial color="#2FBF71" />
+        <meshBasicMaterial color="#FACC15" />
       </mesh>
       <mesh>
         <ringGeometry args={[0.66, 0.7, 48]} />
-        <meshBasicMaterial color="#2FBF71" transparent opacity={0.4} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#FACC15" transparent opacity={0.4} side={THREE.DoubleSide} />
       </mesh>
       <Html center position={[0, -1.1, 0]} style={{ pointerEvents: "none" }}>
-        <div className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-[#2FBF71]">
+        <div className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-[#FACC15]">
           hub · operação única
         </div>
       </Html>
@@ -165,7 +167,7 @@ const SceneContent = ({ nodeRefs, edgeRefs, pulseRefs, worldRef }: SceneClockRef
             <meshBasicMaterial color={node.color} />
           </mesh>
           <Html center position={[0, -0.48, 0]} style={{ pointerEvents: "none" }}>
-            <div className="whitespace-nowrap font-mono text-[10px] tracking-wide text-[#E8EDF2]/80">
+            <div className="whitespace-nowrap font-mono text-[10px] tracking-wide text-[#F2F2F2]/80">
               {node.label}
             </div>
           </Html>
@@ -176,7 +178,7 @@ const SceneContent = ({ nodeRefs, edgeRefs, pulseRefs, worldRef }: SceneClockRef
       {NODES.map((node, i) => (
         <mesh key={`pulse-${node.label}`} ref={(el) => (pulseRefs.current[i] = el)} visible={false}>
           <sphereGeometry args={[0.09, 12, 12]} />
-          <meshBasicMaterial color="#FFFFFF" transparent opacity={0.9} />
+          <meshBasicMaterial color="#FACC15" transparent opacity={0.9} />
         </mesh>
       ))}
     </group>

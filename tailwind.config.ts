@@ -1,11 +1,10 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens — Fase 1.
- * Paleta "sala de operação": fundo azul-tinta profundo (não preto puro),
- * papel de etiqueta para a seção de integrações, e cores de status
- * (verde = sincronizado, âmbar = pendente, vermelho = erro) usadas com
- * significado, nunca como decoração.
+ * Design tokens — Fase 1 (revisada com o branding do cliente).
+ * Preto e branco como base — o branding da Marin TI — com um único acento:
+ * o amarelo do Marin Core. Papel de etiqueta branco para as integrações e
+ * vermelho reservado a estados de erro.
  */
 export default {
   darkMode: ["class"],
@@ -20,19 +19,18 @@ export default {
     },
     extend: {
       colors: {
-        tinta: "#0F1722", // fundo principal
-        painel: "#17222F", // superfícies/cards
-        linha: "#24303F", // bordas e divisores
-        papel: "#F4F6F2", // faixa de etiquetas (fundo claro)
+        tinta: "#0A0A0A", // fundo principal (igual ao theme-color)
+        painel: "#141416", // superfícies/cards
+        linha: "#27272B", // bordas e divisores
+        papel: "#F7F7F5", // faixa de etiquetas (fundo claro)
         cartao: "#FFFFFF", // etiqueta individual sobre o papel
-        gelo: "#E8EDF2", // texto principal sobre tinta
-        neblina: "#94A3B2", // texto secundário sobre tinta
-        grafite: "#2B3B4D", // texto e detalhes escuros sobre papel
+        gelo: "#F2F2F2", // texto principal sobre tinta
+        neblina: "#A1A1A8", // texto secundário sobre tinta
+        grafite: "#1D1D20", // texto e detalhes escuros sobre papel
         sinal: {
-          DEFAULT: "#2FBF71", // status ok / CTA — "pedido sincronizado"
-          escuro: "#0B2A1B", // texto sobre botão verde
+          DEFAULT: "#FACC15", // acento único — o amarelo Marin Core
+          escuro: "#0A0A0A", // texto sobre botão amarelo
         },
-        pendente: "#F5A524", // status pendente — uso pontual
         erro: "#E5484D", // apenas estados de erro
       },
       fontFamily: {

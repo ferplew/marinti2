@@ -47,7 +47,7 @@ export const Integrations = () => (
         <p className="op-label-paper">{integrationsSection.label}</p>
         <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold tracking-tight text-tinta md:text-5xl">
           {integrationsSection.title}{" "}
-          <span className="text-sinal">{integrationsSection.titleHighlight}</span>
+          <span className="bg-sinal px-2 text-tinta">{integrationsSection.titleHighlight}</span>
         </h2>
         <p className="mt-4 max-w-2xl text-grafite/80">{integrationsSection.description}</p>
       </Reveal>
